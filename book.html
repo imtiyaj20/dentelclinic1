@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Luminous Dental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            padding: 120px 0 60px;
+            background: radial-gradient(circle at center, var(--primary-light) 0%, var(--bg-color) 70%);
+            text-align: center;
+        }
+
+        .booking-container {
+            max-width: 800px;
+            margin: -40px auto 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .booking-card {
+            padding: 3rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: bottom 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-tooth"></i> Luminous Dental</a>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="ai-scan.html" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles text-accent"></i> AI
+                    Scan</a>
+                <a href="book.html" class="btn btn-primary">Book Appointment</a>
+                <button id="theme-toggle" class="btn btn-white" style="padding: 0.5rem 1rem; font-size: 1.2rem;"><i
+                        class="fa-solid fa-moon"></i></button>
+            </nav>
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container" data-aos="fade-down">
+            <h1>Book Your Visit</h1>
+            <p style="max-width: 600px; margin: 0 auto;">Schedule an appointment with our expert dental team today. We
+                ensure a comfortable and pain-free experience.</p>
+        </div>
+    </div>
+
+    <section class="section container" style="padding-top: 0;">
+        <div class="booking-container" data-aos="fade-up" data-aos-delay="100">
+            <div class="booking-card glass-card">
+                <form id="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="book-name">Full Name <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" id="book-name" class="form-control" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="book-phone">Phone Number <span
+                                    class="text-danger">*</span></label>
+                            <input type="tel" id="book-phone" class="form-control" placeholder="+1 (555) 000-0000"
+                                pattern="[0-9\+\-\s]+" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="book-email">Email Address <span
+                                    class="text-danger">*</span></label>
+                            <input type="email" id="book-email" class="form-control" placeholder="john@example.com"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="book-treatment">Treatment Type <span
+                                    class="text-danger">*</span></label>
+                            <select id="book-treatment" class="form-control" required>
+                                <option value="" disabled selected>Select a treatment...</option>
+                                <option value="General Checkup">General Checkup & Cleaning</option>
+                                <option value="Teeth Whitening">Teeth Whitening</option>
+                                <option value="Dental Implants">Dental Implants</option>
+                                <option value="Orthodontics">Orthodontics / Braces</option>
+                                <option value="Root Canal">Root Canal</option>
+                                <option value="Other">Other / Not Sure</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="book-date">Preferred Date <span
+                                    class="text-danger">*</span></label>
+                            <input type="date" id="book-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="book-time">Preferred Time <span
+                                    class="text-danger">*</span></label>
+                            <select id="book-time" class="form-control" required>
+                                <option value="" disabled selected>Select a time...</option>
+                                <option value="Morning (9AM - 12PM)">Morning (9AM - 12PM)</option>
+                                <option value="Afternoon (12PM - 4PM)">Afternoon (12PM - 4PM)</option>
+                                <option value="Evening (4PM - 7PM)">Evening (4PM - 7PM)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="book-notes">Additional Notes / Symptoms</label>
+                        <textarea id="book-notes" class="form-control" rows="3"
+                            placeholder="Describe any pain or specific symptoms..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="book-report">Upload Previous Report (Optional)</label>
+                        <input type="file" id="book-report" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+                        <small style="color: var(--text-muted); margin-top: 5px; display: block;">Max size: 5MB. PDF,
+                            JPG, PNG allowed.</small>
+                    </div>
+
+                    <button type="submit" id="book-submit" class="btn btn-primary"
+                        style="width: 100%; font-size: 1.1rem; padding: 1rem;">
+                        Confirm Appointment Booking <i class="fa-solid fa-calendar-check"></i>
+                    </button>
+                    <p style="text-align: center; margin-top: 1rem; font-size: 0.875rem; color: var(--text-muted);">
+                        <i class="fa-solid fa-lock" style="color: var(--success);"></i> Secure SSL Encrypted. No credit
+                        card required to book.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check" style="font-size: 1.5rem;"></i>
+        <div>
+            <h4 style="margin: 0;">Appointment Requested!</h4>
+            <p style="margin: 0; font-size: 0.875rem; font-weight: normal;">We will contact you shortly to confirm.</p>
+        </div>
+    </div>
+
+    <!-- Footer snippet -->
+    <footer class="footer"
+        style="padding-top: 2rem; text-align: center; border-top: 1px solid var(--glass-border); margin-top: auto;">
+        <div class="container">
+            <p>&copy; 2026 Luminous Dental Clinic. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/app.js"></script>
+    <script type="module" src="js/booking.js"></script>
+</body>
+
+</html>

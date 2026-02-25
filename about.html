@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Luminous Dental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            padding: 120px 0 60px;
+            background: radial-gradient(circle at top right, var(--primary-light) 0%, var(--bg-color) 60%);
+            text-align: center;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            margin: 4rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header (Same as index) -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-tooth"></i> Luminous Dental</a>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="ai-scan.html" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles text-accent"></i> AI
+                    Scan</a>
+                <a href="book.html" class="btn btn-primary">Book Appointment</a>
+                <button id="theme-toggle" class="btn btn-white" style="padding: 0.5rem 1rem; font-size: 1.2rem;"><i
+                        class="fa-solid fa-moon"></i></button>
+            </nav>
+            <button class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container" data-aos="fade-up">
+            <h1>About Luminous Dental</h1>
+            <p style="max-width: 600px; margin: 0 auto;">Dedicated to providing exceptional dental care in a
+                comfortable, state-of-the-art environment.</p>
+        </div>
+    </div>
+
+    <section class="section container">
+        <div class="about-content">
+            <div style="flex: 1;" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Clinic Interior" style="border-radius: var(--radius-lg); box-shadow: var(--glass-shadow);">
+            </div>
+            <div style="flex: 1;" data-aos="fade-left">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Our Mission & Vision</h2>
+                <p>Founded in 2010 by Dr. Sarah Johnson, Luminous Dental has grown into a premier destination for
+                    modern, painless dentistry. Our mission is to empower individuals through confident, healthy smiles.
+                </p>
+                <p>We combine advanced technology, such as our AI Smile Analysis, with compassionate care. Whether you
+                    need a routine checkup or a complete smile makeover, our team of specialists is here to guide you
+                    every step of the way.</p>
+
+                <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+                    <div>
+                        <h3 style="color: var(--primary-color); font-size: 2.5rem; margin: 0;">15+</h3>
+                        <p>Years of Excellence</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary-color); font-size: 2.5rem; margin: 0;">10k+</h3>
+                        <p>Happy Smiles</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary-color); font-size: 2.5rem; margin: 0;">5+</h3>
+                        <p>Specialists</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer snippet -->
+    <footer class="footer"
+        style="padding-top: 2rem; text-align: center; border-top: 1px solid var(--glass-border); margin-top: auto;">
+        <div class="container">
+            <p>&copy; 2026 Luminous Dental Clinic. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

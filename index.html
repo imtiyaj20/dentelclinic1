@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Premium Dental Clinic providing top-notch smile makeovers, implants, and general dentistry.">
+    <title>Premium Dental Clinic | Your Perfect Smile</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Home Specific Styles */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 50%;
+            height: 80%;
+            background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title span {
+            color: var(--primary-color);
+        }
+
+        .hero-text {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: 2rem;
+            left: -2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-badge i {
+            font-size: 2rem;
+            color: var(--warning);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-light);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Doctor Section */
+        .doctor-section {
+            background: rgba(14, 165, 233, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin: 4rem auto;
+        }
+
+        body.dark-mode .doctor-section {
+            background: rgba(15, 23, 42, 0.4);
+        }
+
+        .doctor-image {
+            flex: 1;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .doctor-content {
+            flex: 1;
+        }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 3rem;
+            color: var(--primary-light);
+            opacity: 0.5;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .rating {
+            color: var(--warning);
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: var(--glass-bg);
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 200px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+
+            .hero-container,
+            .doctor-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-badge {
+                bottom: -2rem;
+                left: 50%;
+                transform: translateX(-50%);
+                width: max-content;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-tooth"></i> Luminous Dental
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="ai-scan.html" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles text-accent"></i> AI
+                    Scan</a>
+                <a href="book.html" class="btn btn-primary">Book Appointment</a>
+                <button id="theme-toggle" class="btn btn-white" style="padding: 0.5rem 1rem; font-size: 1.2rem;"
+                    aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </nav>
+
+            <button class="mobile-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content" data-aos="fade-right">
+                <h1 class="hero-title">Experience the <span>Perfect Smile</span> You Deserve</h1>
+                <p class="hero-text">State-of-the-art dental care with advanced AI analysis. We bring you painless
+                    treatments and guaranteed satisfaction.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="book.html" class="btn btn-primary">Book Online Now <i
+                            class="fa-solid fa-arrow-right"></i></a>
+                    <a href="ai-scan.html" class="btn btn-outline"><i class="fa-solid fa-camera"></i> Try AI Smile
+                        Scan</a>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Happy Patient at Dental Clinic">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-star"></i>
+                    <div>
+                        <h4 style="margin:0; font-size: 1.2rem;">4.9/5 Rating</h4>
+                        <p style="margin:0; font-size: 0.9rem;">From 500+ Patients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Premium Dental Services</h2>
+            <p>We provide a wide range of oral health care services to patients, from routine checkups to specialized
+                treatments.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-icon"><i class="fa-solid fa-teeth"></i></div>
+                <h3>General Dentistry</h3>
+                <p>Comprehensive exams, X-rays, cleanings, and preventative care to keep your smile healthy.</p>
+            </div>
+            <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-icon"><i class="fa-solid fa-tooth"></i></div>
+                <h3>Cosmetic Dentistry</h3>
+                <p>Teeth whitening, veneers, and smile makeovers designed to give you the confidence you need.</p>
+            </div>
+            <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-icon"><i class="fa-solid fa-syringe"></i></div>
+                <h3>Dental Implants</h3>
+                <p>Permanent and natural-looking tooth replacements to restore your smile and functionality.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Section -->
+    <section class="container" data-aos="fade-up">
+        <div class="doctor-section glass-card">
+            <div class="doctor-image">
+                <img src="https://images.unsplash.com/photo-1594824406967-15ef27918a09?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Dr. Sarah Johnson">
+            </div>
+            <div class="doctor-content">
+                <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Meet Dr. Sarah Johnson</h2>
+                <h4 style="color: var(--primary-color); margin-bottom: 1.5rem;">Chief Dental Surgeon, BDS, MDS</h4>
+                <p>With over 15 years of clinical experience, Dr. Johnson specializes in advanced aesthetic dentistry
+                    and full mouth rehabilitation. Her patient-first approach ensures a comfortable, pain-free
+                    experience every time.</p>
+                <ul style="margin-top: 1.5rem; margin-bottom: 2rem;">
+                    <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check text-success"
+                            style="color: var(--success); margin-right: 10px;"></i> Certified Implantologist</li>
+                    <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check text-success"
+                            style="color: var(--success); margin-right: 10px;"></i> Advanced AI Dentistry Pioneer</li>
+                    <li style="margin-bottom: 0.5rem;"><i class="fa-solid fa-check text-success"
+                            style="color: var(--success); margin-right: 10px;"></i> 5000+ Successful Surgeries</li>
+                </ul>
+                <a href="about.html" class="btn btn-outline">Read Full Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section container">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Patient Stories</h2>
+            <p>Don't just take our word for it. Here is what our lovely patients have to say about their experience.</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="user-info">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Patient">
+                    <div>
+                        <h4 style="margin: 0;">Emily Davis</h4>
+                        <p style="margin: 0; font-size: 0.875rem;">Teeth Whitening</p>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p>"Absolutely wonderful experience! The clinic is modern, the staff is incredibly polite, and Dr. Sarah
+                    made sure I was comfortable the entire time. Highly recommended!"</p>
+            </div>
+            <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="user-info">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Patient">
+                    <div>
+                        <h4 style="margin: 0;">Michael Chen</h4>
+                        <p style="margin: 0; font-size: 0.875rem;">Dental Implants</p>
+                    </div>
+                </div>
+                <div class="rating">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p>"I was terrified of getting an implant, but the team here made it painless. The AI scan they used to
+                    explain the procedure was mind-blowing. Thank you!"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container" data-aos="fade-up">
+        <div class="section-title">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you accept walk-in appointments?
+                    <i class="fa-solid fa-chevron-down" style="transition: transform 0.3s ease;"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>While we do accept walk-ins for dental emergencies, we highly recommend booking an appointment
+                        online or via WhatsApp to avoid long waiting times.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is the AI Dental Scan feature?
+                    <i class="fa-solid fa-chevron-down" style="transition: transform 0.3s ease;"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Our AI Dental Scan is an innovative educational tool that analyzes your uploaded selfie to
+                        identify potential aesthetic improvements in your smile. Note that it is not a medical
+                        diagnosis.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you offer payment plans?
+                    <i class="fa-solid fa-chevron-down" style="transition: transform 0.3s ease;"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we offer flexible No-Cost EMI options and partner with several health insurance providers.
+                        Please contact our front desk for more details.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                    <i class="fa-solid fa-tooth"></i> Luminous Dental
+                </a>
+                <p>Providing world-class dental care with a gentle touch. Your smile is our top priority.</p>
+                <div class="social-links mt-4">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="ai-scan.html">AI Smile Scan</a></li>
+                    <li><a href="book.html">Book Appointment</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li style="margin-bottom: 1rem;"><i class="fa-solid fa-location-dot"
+                            style="width: 20px; color: var(--primary-color);"></i> 123 Dental Avenue, NY 10001</li>
+                    <li style="margin-bottom: 1rem;"><i class="fa-solid fa-phone"
+                            style="width: 20px; color: var(--primary-color);"></i> +1 (555) 123-4567</li>
+                    <li style="margin-bottom: 1rem;"><i class="fa-solid fa-envelope"
+                            style="width: 20px; color: var(--primary-color);"></i> hello@luminousdental.com</li>
+                </ul>
+            </div>
+            <div class="footer-col" style="display: flex; flex-direction: column; gap: 1rem;">
+                <h3>Working Hours</h3>
+                <div style="display: flex; justify-content: space-between;"><span>Mon - Fri:</span> <span>9:00 AM - 7:00
+                        PM</span></div>
+                <div style="display: flex; justify-content: space-between;"><span>Saturday:</span> <span>10:00 AM - 4:00
+                        PM</span></div>
+                <div style="display: flex; justify-content: space-between;"><span>Sunday:</span> <span>Closed</span>
+                </div>
+
+                <a href="admin-login.html"
+                    style="margin-top: 1.5rem; display: inline-block; color: var(--text-muted); font-size: 0.875rem;">
+                    <i class="fa-solid fa-lock"></i> Admin Portal
+                </a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Luminous Dental Clinic. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/15551234567" target="_blank" class="float-btn float-whatsapp"
+            aria-label="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <!-- Scroll to Top -->
+        <a href="#" class="float-btn float-top" aria-label="Scroll to top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+    <script>
+        // Simple FAQ Toggle Logic
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+
+                // Close all others
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
